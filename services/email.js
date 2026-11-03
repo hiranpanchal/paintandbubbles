@@ -12,6 +12,19 @@ function getFrom() {
   return process.env.EMAIL_FROM || 'Paint & Bubbles <noreply@paintandbubbles.co.uk>';
 }
 
+// Where customer replies go. The From address (noreply@) has no mailbox, so
+// every email carries a Reply-To: the "Customer replies go to" setting,
+// falling back to the notification email.
+function getReplyTo() {
+  try {
+    for (const key of ['reply_to_email', 'notification_email']) {
+      const row = db.prepare('SELECT value FROM site_settings WHERE key = ?').get(key);
+      if (row?.value?.trim()) return row.value.trim();
+    }
+  } catch {}
+  return process.env.REPLY_TO_EMAIL || process.env.NOTIFICATION_EMAIL || '';
+}
+
 function isConfigured() {
   return !!process.env.RESEND_API_KEY;
 }
@@ -99,7 +112,8 @@ async function sendEmail({ to, subject, html, replyTo, attachments }) {
     subject,
     html,
   };
-  if (replyTo) payload.reply_to = replyTo;
+  const reply = replyTo || getReplyTo();
+  if (reply) payload.reply_to = reply;
 
   if (Array.isArray(attachments) && attachments.length) {
     payload.attachments = attachments.map(a => ({
@@ -655,7 +669,7 @@ async function sendEnquiryReply(submission, replyBody) {
     to: `${submission.name} <${submission.email}>`,
     subject: `Re: Your enquiry to Paint & Bubbles`,
     html,
-    replyTo: process.env.EMAIL_FROM || getFrom(),
+    replyTo: getReplyTo() || undefined,
   });
   console.log(`[Email] Enquiry reply sent to ${submission.email}`);
 }

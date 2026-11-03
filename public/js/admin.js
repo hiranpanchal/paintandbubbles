@@ -3858,6 +3858,11 @@ async function loadContentTab() {
                 <label>Send notifications to</label>
                 <input type="email" id="ds-notification_email" placeholder="you@example.com" value="${escHtml(s.notification_email || '')}">
               </div>
+              <div class="form-group">
+                <label>Customer replies go to</label>
+                <input type="email" id="ds-reply_to_email" placeholder="Same as notification email" value="${escHtml(s.reply_to_email || '')}">
+                <small style="color:var(--text-light);font-size:12px">When a customer hits Reply on a booking confirmation or any other email, it goes here. Leave blank to use the notification email.</small>
+              </div>
               <div style="display:flex;align-items:center;gap:12px;margin-top:4px;flex-wrap:wrap">
                 <button class="btn btn-ghost btn-sm" onclick="sendTestEmail()">📧 Send Test Email</button>
                 <span id="test-email-result" style="font-size:13px;font-weight:600"></span>
@@ -4528,7 +4533,7 @@ const CONTENT_PAGE_KEYS = {
   home:             ['hero_title','hero_title_highlight','hero_subtitle','hero_cta_primary_text','hero_cta_primary_url','hero_cta_secondary_text','hero_cta_secondary_url','about_title','about_body_1','about_body_2','about_pillar_1_title','about_pillar_1_text','about_pillar_2_title','about_pillar_2_text','about_pillar_3_title','about_pillar_3_text','footer_tagline'],
   about:            ['aboutpage_hero_title','aboutpage_hero_sub','aboutpage_label','aboutpage_title','aboutpage_body_1','aboutpage_body_2','aboutpage_body_3','aboutpage_pillar_1_title','aboutpage_pillar_1_text','aboutpage_pillar_2_title','aboutpage_pillar_2_text','aboutpage_pillar_3_title','aboutpage_pillar_3_text'],
   events:           ['included_title','included_items','please_note_title','please_note_text'],
-  contact:          ['contact_hero_title','contact_hero_sub','contact_page_text','notification_email'],
+  contact:          ['contact_hero_title','contact_hero_sub','contact_page_text','notification_email','reply_to_email'],
   'private-events': ['pe_hero_heading','pe_hero_subheading','pe_hero_image','pe_gallery_images','private_events_content'],
   gallery:          ['gallery_hero_title','gallery_hero_sub'],
   'legal-terms':    ['legal_terms_hero_title','legal_terms_hero_sub','legal_terms_content'],
