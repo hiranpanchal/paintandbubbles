@@ -330,15 +330,6 @@ function renderEventDetail(event) {
               </div>
               <div class="ed-know-item">
                 <div class="ed-know-icon">
-                  <svg viewBox="0 0 20 20" fill="none"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0z" stroke="currentColor" stroke-width="1.5"/><path d="M10 7v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                </div>
-                <div>
-                  <div class="ed-know-label">Group size</div>
-                  <div class="ed-know-value">Up to ${event.capacity} people</div>
-                </div>
-              </div>
-              <div class="ed-know-item">
-                <div class="ed-know-icon">
                   <svg viewBox="0 0 20 20" fill="none"><path d="M10 3l1.8 4.8H17l-4.2 3.1 1.6 4.8L10 13l-4.4 2.7 1.6-4.8L3 7.8h5.2L10 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
                 </div>
                 <div>

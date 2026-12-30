@@ -1716,7 +1716,7 @@ h4 { font-family: var(--font-h4); }
 /* Good to know */
 .ed-know-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 .ed-know-item {
